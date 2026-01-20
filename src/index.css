@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: theme('fontFamily.inter');
+    color: #020617;
+    background-color: #f9fafb;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-navy-900 text-slate-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Make light theme text darker across the project */
+  :root:not(.dark) .text-slate-300 {
+    @apply text-slate-700;
+  }
+
+  :root:not(.dark) .text-slate-400 {
+    @apply text-slate-800;
+  }
+
+  :root:not(.dark) .text-slate-500 {
+    @apply text-slate-900;
+  }
+}
+
+@layer utilities {
+  .container-max {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .glass-surface {
+    @apply bg-navy-950/60 border border-subtle/60 backdrop-blur-xl;
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-slate-200 bg-white/90 shadow-sm transition-colors duration-300 dark:border-subtle dark:bg-navy-950/80;
+  }
+
+  .surface-card-soft {
+    @apply rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-colors duration-300 dark:border-slate-700/70 dark:bg-navy-950/70;
+  }
+
+  .text-gradient-sky {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-sky via-accent-cyan to-accent-sky;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full border border-accent-sky bg-accent-sky px-7 py-3 text-sm font-medium uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-accent-sky/90 hover:border-accent-sky;
+  }
+
+  .button-outline {
+    @apply inline-flex items-center justify-center rounded-full border border-slate-300 bg-transparent px-7 py-3 text-sm font-medium uppercase tracking-[0.16em] text-slate-800 transition-colors duration-200 hover:border-accent-sky hover:text-accent-sky dark:border-slate-600 dark:text-slate-100;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent-sky/30 bg-accent-sky/5 px-4 py-1.5 text-[0.75rem] font-medium uppercase tracking-[0.18em] text-accent-sky;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-slate-500 transition-colors hover:text-accent-sky dark:text-slate-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.4rem;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #38bdf8, #22d3ee);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
